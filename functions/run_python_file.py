@@ -17,23 +17,23 @@ def run_python_file(
             if os.path.isfile(target_file): #verify you're targeting a file and not a directory
                 if target_file.endswith('.py'): #verify target file is a Python file
 
-                # if all 3 checks have passed then run following subprocess
-                command = ["python", absolute_file_path] #NOT the args passed to parent function
+                    # if all 3 checks have passed then run following subprocess
+                    command = ["python", target_file] #NOT the args passed to parent function
                 
-                if args:
-                    command.extend(args) #the args passed to the parent function
+                    if args:
+                        command.extend(args) #the args passed to the parent function
 
-                result = subprocess.run(command, cwd=work_dir_path, capture_output=True, text=True, timeout=30)
-                output =""
-                if result.returncode != 0:
-                    output += f'Process exited with code {result.returncode}\n'
-                if not result.stdout and not result.stderr:
-                    output += "No output produced\n"
-                if result.stdout:
-                    output += f'STDOUT: {result.stdout}\n'
-                if result.stderr:
-                    output += f'STDERR: {result.stderr}\n'
-                return output
+                    result = subprocess.run(command, cwd=work_dir_path, capture_output=True, text=True, timeout=30)
+                    output =""
+                    if result.returncode != 0:
+                        output += f'Process exited with code {result.returncode}\n'
+                    if not result.stdout and not result.stderr:
+                        output += "No output produced\n"
+                    if result.stdout:
+                        output += f'STDOUT: {result.stdout}\n'
+                    if result.stderr:
+                        output += f'STDERR: {result.stderr}\n'
+                    return output
 
 
                 else:
