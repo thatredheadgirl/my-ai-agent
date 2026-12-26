@@ -4,6 +4,7 @@ from openai import OpenAI
 import argparse
 from prompts import system_prompt
 from call_function import available_functions
+from call_function import call_function
 import json
 
 
@@ -40,8 +41,11 @@ def main():
     
     message = response.choices[0].message
     for tool_call in message.tool_calls:
-        function_args = json.loads(tool_call.function.arguments or "{}")
-        print(f"Calling function: {tool_call.function.name}({function_args})")
+        result_message = call_function(tool_call, args.verbose)
+        if result_message["content"] == "":
+            raise Exception("Result message did not have content")
+        if args.verbose:
+            print(f"-> {result_message['content']}")
 
 
     if response.usage is None:
