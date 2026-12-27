@@ -8,6 +8,7 @@ from openai import OpenAI
 from prompts import system_prompt
 from call_function import available_functions, call_function
 from config import MAX_ITERS
+from print_history import print_history
 
 
 def main():
@@ -70,6 +71,7 @@ def generate_content(client: OpenAI, messages: list, verbose: bool) -> str | Non
     if verbose:
         print(f"Prompt tokens: {response.usage.prompt_tokens}")
         print(f"Response tokens: {response.usage.completion_tokens}")
+        print_history(messages)
     
     message = response.choices[0].message
     messages.append(message)
